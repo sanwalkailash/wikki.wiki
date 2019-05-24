@@ -4,28 +4,31 @@
 At each sale, his employees record the name and sale price of each item sold. Michael suspects his
 manager, Alex, of embezzling money by modifying the sale price of some of the items. Write a program
 that finds the number of times Alex recorded an incorrect sale price. </b>
+
+***
+
 `    `
-`allItems = ["rice","sugar","wheat","cheese"] || process.argv[0]`
-`orgPrice=[16,56,20,345] || process.argv[0]`
-`soldItem = ["rice","sugar"] || process.argv[0]`
-`soldPrice=[18,400] || process.argv[0]`
+> `allItems = ["rice","sugar","wheat","cheese"] || process.argv[0]`
+> `orgPrice=[16,56,20,345] || process.argv[0]`
+> `soldItem = ["rice","sugar"] || process.argv[0]`
+> `soldPrice=[18,400] || process.argv[0]`
 
-`function verifyItems(allItems,orgPrice,soldItem,soldPrice){`
-    `let faultySale=0;`
-    `for(let i=0;i<soldItem.length;i++){`
-        `for(let j=0;j<allItems.length;j++){`
-            `if(soldItem[i]==allItems[j]){`
-                `if(soldPrice[i]!=orgPrice[j]){`
-                    `faultySale++;`
-                `}`
-                `break;`
-            `}`
-        `}`
-    `}`
-    `return faultySale;`
-`}`
+> `function verifyItems(allItems,orgPrice,soldItem,soldPrice){`
+>     `let faultySale=0;`
+>     `for(let i=0;i<soldItem.length;i++){`
+>         `for(let j=0;j<allItems.length;j++){`
+>             `if(soldItem[i]==allItems[j]){`
+>                 `if(soldPrice[i]!=orgPrice[j]){`
+>                     `faultySale++;`
+>                 `}`
+>                 `break;`
+>             `}`
+>         `}`
+>     `}`
+>     `return faultySale;`
+> `}`
 
-`console.info(" test 1 - ",verifyItems(allItems,orgPrice,soldItem,soldPrice))`
+> `console.info(" test 1 - ",verifyItems(allItems,orgPrice,soldItem,soldPrice))`
 
 
 2.<b> Create an image preview tool that can be used to preview images, with the following preferred methods:
@@ -34,24 +37,24 @@ that finds the number of times Alex recorded an incorrect sale price. </b>
 
 
 
-`<div class="uploader" onclick="$('#filePhoto').click()">`
-    `click here or drag here your images for preview and set userprofile_picture data`
-`<img src=""/>`
-    `<input type="file" name="userprofile_picture"  id="filePhoto" />`
-    `</div>`
+> `<div class="uploader" onclick="$('#filePhoto').click()">`
+>     `click here or drag here your images for preview and set userprofile_picture data`
+> `<img src=""/>`
+>     `<input type="file" name="userprofile_picture"  id="filePhoto" />`
+>     `</div>`
 
-`var imageLoader = document.getElementById('filePhoto');`
-    `imageLoader.addEventListener('change', handleImage, false);`
+> `var imageLoader = document.getElementById('filePhoto');`
+>     `imageLoader.addEventListener('change', handleImage, false);`
 
-`function handleImage(e) {`
-    `var reader = new FileReader();`
-    `reader.onload = function (event) {`
-        
-        `document.getElementById("preview").src = event.target.result;`
-        `console.info("url data",document.getElementById("preview").src);`
-    `}`
-    `reader.readAsDataURL(e.target.files[0]);`
-`}`
+> `function handleImage(e) {`
+>     `var reader = new FileReader();`
+>     `reader.onload = function (event) {`
+>         
+>         `document.getElementById("preview").src = event.target.result;`
+>         `console.info("url data",document.getElementById("preview").src);`
+>     `}`
+>     `reader.readAsDataURL(e.target.files[0]);`
+> `}`
 
 
 3. <b> Given a string substr, getMovieTitles must perform the following tasks: 
@@ -137,40 +140,41 @@ We then sort the array in ascending order, and return it as our answer. </b>
 
 > https://github.com/sanwalkailash/MEAN/commit/a62427b7a96437949078ce3b4580ac0ebe9d08ae
 
-`async function(req,res)        {`
-          `try {`
-              `console.info("@listMoives...")`
-              `let errors = [];`
-              `if(!req.query.page){`
-                  `req.query.page=1`
-              `}`
-              `if(!req.query.per_page){`
-                  `req.query.per_page=10`
-              `}`
-              `console.info(req.query.page,":",req.query.per_page)`
-              `let movies = await models.moviesSchema`
-                  `.find({"Title":{'$regex': req.query.Title, '$options': 'i'}})`
-                  `.skip((req.query.page-1)*req.query.per_page)`
-                  `.limit(req.query.per_page)`
-                  `.sort({"Title":'asc'})`
-              `let count = await models.moviesSchema.count();`
 
-              `res.json({`
-                  `"page": req.query.page,`
-                  `"per_page": req.query.per_page,`
-                  `"total": count,`
-                  `"total_pages":Math.ceil(count/req.query.per_page),`
-                  `"data":movies`
-              `})`
-          `}catch(e) {`
-              `console.trace(e);`
-              `res.json({`
-                  `"status": appConstants.failure,`
-                  `"message": e,`
-                  `"errorcode": 500`
-              `});`
-          `}`
-      `}`
+> `async function(req,res)        {`
+>           `try {`
+>               `console.info("@listMoives...")`
+>               `let errors = [];`
+>               `if(!req.query.page){`
+>                   `req.query.page=1`
+>               `}`
+>               `if(!req.query.per_page){`
+>                   `req.query.per_page=10`
+>               `}`
+>               `console.info(req.query.page,":",req.query.per_page)`
+>               `let movies = await models.moviesSchema`
+>                   `.find({"Title":{'$regex': req.query.Title, '$options': 'i'}})`
+>                   `.skip((req.query.page-1)*req.query.per_page)`
+>                   `.limit(req.query.per_page)`
+>                   `.sort({"Title":'asc'})`
+>               `let count = await models.moviesSchema.count();`
+
+>               `res.json({`
+>                   `"page": req.query.page,`
+>                   `"per_page": req.query.per_page,`
+>                   `"total": count,`
+>                   `"total_pages":Math.ceil(count/req.query.per_page),`
+>                   `"data":movies`
+>               `})`
+>           `}catch(e) {`
+>               `console.trace(e);`
+>               `res.json({`
+>                   `"status": appConstants.failure,`
+>                   `"message": e,`
+>                   `"errorcode": 500`
+>               `});`
+>           `}`
+>       `}`
 
 
 
