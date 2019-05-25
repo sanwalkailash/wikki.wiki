@@ -9,9 +9,9 @@ that finds the number of times Alex recorded an incorrect sale price. </b>
 
 ` *    `
 * > `allItems = ["rice","sugar","wheat","cheese"] || process.argv[0]`
-* > `orgPrice=[16,56,20,345] || process.argv[0]`
-* > `soldItem = ["rice","sugar"] || process.argv[0]`
-* > `soldPrice=[18,400] || process.argv[0]`
+* > `orgPrice=[16,56,20,345] || process.argv[1]`
+* > `soldItem = ["rice","sugar"] || process.argv[2]`
+* > `soldPrice=[18,400] || process.argv[3]`
 
 * > `function verifyItems(allItems,orgPrice,soldItem,soldPrice){`
 * >     `let faultySale=0;`
