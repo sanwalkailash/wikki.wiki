@@ -37,9 +37,9 @@ that finds the number of times Alex recorded an incorrect sale price. </b>
 
 
 
-> * `<div class="uploader" onclick="$('#filePhoto').click()">`
+> * `<div class="uploader" onclick="document.getElementById('filePhoto').click()">`
 * >     `click here or drag here your images for preview and set userprofile_picture data`
-* > `<img src=""/>`
+* > `<img src=""/ id="preview">`
 * >     `<input type="file" name="userprofile_picture"  id="filePhoto" />`
 * >     `</div>`
 
