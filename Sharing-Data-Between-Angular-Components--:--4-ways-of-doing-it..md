@@ -1,4 +1,4 @@
-1.  Parent to Child :  @Input() decorator to allow data to be passed via the template.
+1. ##  Parent to Child :  @Input() decorator to allow data to be passed via the template.
 
 parent.component.ts
 
@@ -37,7 +37,7 @@ export class ChildComponent {
 }
 `
 
-2. Child to Parent : @ViewChild (ComaponentName) allows a one component to be injected into another, giving the parent access to its attributes and functions.
+2. ## Child to Parent : @ViewChild (ComaponentName) allows a one component to be injected into another, giving the parent access to its attributes and functions.
 
 parent.component.ts
 
@@ -83,7 +83,7 @@ export class ChildComponent {
 
 }`
 
-3. Child to Parent: @Output() and EventEmitter.
+3. ## Child to Parent: @Output() and EventEmitter.
 
 parent.component.ts
 `import { Component } from '@angular/core';
@@ -131,7 +131,7 @@ export class ChildComponent {
   }
 }`
 
-4. Unrelated Components: Sharing Data with a Service using  RxJS BehaviorSubject 
+4. ## Unrelated Components: Sharing Data with a Service using  RxJS BehaviorSubject 
 
 You can also use a regular RxJS Subject for sharing data via the service, but here’s why I prefer a BehaviorSubject.
 
