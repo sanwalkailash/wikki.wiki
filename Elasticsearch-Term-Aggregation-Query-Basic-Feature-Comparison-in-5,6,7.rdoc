@@ -8,10 +8,10 @@ Query -
     "aggs" : {
         "agg_name" : {
             "terms" : { "field" : "term_name_to_aggregate" },
-            "### size" : 100, // set number of hits in response.
-            "### order" : { "_count" : "asc" }, // order buckets by doc count
-            "### order" : { "_term" : "asc" } // order buckets by term name aphabetically.
-            "### min_doc_count": 10 // restrict response with only those hits who have at least satisfying min doc count. 
+            "### size" : 100, // set number of term buckets per shard for analysis.
+            "### order" : { "_count" : "asc" }, // order shard term buckets by doc count
+            "### order" : { "_term" : "asc" } // order shard term buckets by term name aphabetically.
+            "### min_doc_count": 10 // restrict response with only those bucket hits who have at least satisfying min doc count. 
            "### include" : ".*sport.*" or ["mazda", "honda"], // Filter option to include terms satisfying include condition.
            "### exclude" : "water_.*" or ["mazda", "honda"]// Filter option to leave terms satisfying exclude condition.
         }
@@ -75,10 +75,10 @@ Query -
                "num_partitions": 20
             },
             "### order": {
-               "last_access": "asc"
+               "last_access": "asc" 
             }
-            "### size" : 1000, // set number of hits in response. 
-            "### order" : { "_key" : "asc" } // order buckets by term name alphabetically. Note : Use _key instead of _term in ES-6.
+            "### size" : 1000, // set number of term buckets per shard for analysis. 
+            "### order" : { "_key" : "asc" } // order shard term buckets by term name alphabetically. Note : Use _key instead of _term in ES-6.
             "### min_doc_count": 10 // restrict response with only those hits who have at least satisfying min doc count. 
          },
          "aggs": {
