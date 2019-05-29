@@ -1,7 +1,9 @@
 Term Aggregation : A multi-bucket value source based aggregation where buckets are dynamically built - one per unique value.
 
 ## Elasticsearch 5.0 Aggregation features.
+
 Query -
+
 `{
     "aggs" : {
         "agg_name" : {
@@ -17,9 +19,8 @@ Query -
 }`
 
 Response -
-`{
-    ...
 
+`{
     "aggregations" : {
         "genres" : {
             "doc_count_error_upper_bound": 0, 
@@ -114,3 +115,5 @@ Response features -
    4. if we are using multiple shard then document count is approximate because each shard will share its top terms and for one shard term A might be at the top and for another same at the bottom, so in this case we wont get  the doc count from second shard for term A. In short doc count will be <= to actual count in case of multiple sharded index.
   
 ***
+
+## Elasticsearch 7.0 Aggregation features : No new updates.
