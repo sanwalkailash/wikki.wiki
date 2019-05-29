@@ -1,8 +1,11 @@
-Elasticsearch 5.0 : Not available.
+Elasticsearch 5.0 : 
+    Not available.
 
-Elasticsearch 6.0 : Not available.
+Elasticsearch 6.0 : 
+     Partition filter.
 
-Elasticsearch 7.0 : Composite Aggregation 
-Composite aggregation can be used to paginate all buckets from a multi-level aggregation efficiently. This aggregation provides a way to stream all buckets of a specific aggregation similarly to what scroll does for documents.
+Elasticsearch 7.0 : 
+  - Partition filter
+  - Composite aggregation can be used to paginate all buckets from a multi-level aggregation efficiently. This aggregation provides a way to stream all buckets of a specific aggregation similarly to what scroll does for documents.
 
 todo.
