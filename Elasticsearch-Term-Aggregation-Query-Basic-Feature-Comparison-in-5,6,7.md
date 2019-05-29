@@ -100,11 +100,12 @@ Query features -
           * ### With partial match : using _strings_ reqular expression.
           * ### With Exact values : using _arrays_ of exact values.
           * ### With partition : Sometimes there are too many unique terms to process in a single request/response pair so it can be useful to break the analysis up into multiple requests. This can be achieved by grouping the field’s values into a number of partitions at query-time and processing only one partition in each request. 
-            >  Note : The size setting for the number of results returned needs to be tuned with the num_partitions. For this particular account-expiration example the process for balancing values for size and num_partitions would be as follows:    
-                 > Use the cardinality aggregation to estimate the total number of unique account_id values
-                 > Pick a value for num_partitions to break the number from 1) up into more manageable chunks
-                 > Pick a size value for the number of responses we want from each partition. that is size=ceil(cardinality count/num_partitions)
-                 > Run a test request.
+           
+>  Note : The size setting for the number of results returned needs to be tuned with the num_partitions. For this particular account-expiration example the process for balancing values for size and num_partitions would be as follows:    
+ > Use the cardinality aggregation to estimate the total number of unique account_id values
+ > Pick a value for num_partitions to break the number from 1) up into more manageable chunks
+ > Pick a size value for the number of responses we want from each partition. that is size=ceil(cardinality count/num_partitions)
+ > Run a test request.
 
 Response features -
    1. doc_count_error_upper_bound : an upper bound of the error on the document counts for each term.
