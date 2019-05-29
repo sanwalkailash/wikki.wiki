@@ -62,7 +62,9 @@ Response features -
 ***
 
 ## Elasticsearch 6.0 Aggregation features.
+
 Query -
+
 `GET /_search
 {
    "size": 0,
@@ -91,6 +93,7 @@ Query -
       }
    }
 }`
+
 Query features -
     1. ## limiting records
        * size : We can define number of buckets returned on aggregation query.
