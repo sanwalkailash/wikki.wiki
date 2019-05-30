@@ -1,6 +1,6 @@
 You should read the doc here: https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-terms-aggregation.html 134
 
-If you want to retrieve all terms or all combinations of terms in a nested terms aggregation you should use the ((*Composite aggregation*)) which allows to paginate over all possible terms rather than setting a size greater than the cardinality of the field in the terms aggregation. The terms aggregation is meant to return the top terms and does not allow pagination.
+If you want to retrieve all terms or all combinations of terms in a nested terms aggregation you should use the Composite aggregation which allows to paginate over all possible terms rather than setting a size greater than the cardinality of the field in the terms aggregation. The terms aggregation is meant to return the top terms and does not allow pagination.
 
 Elasticsearch 5.0 : 
     Not available.
