@@ -1,12 +1,16 @@
+You should read the doc here: https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-terms-aggregation.html 134
+
+If you want to retrieve all terms or all combinations of terms in a nested terms aggregation you should use the ((*Composite aggregation*)) which allows to paginate over all possible terms rather than setting a size greater than the cardinality of the field in the terms aggregation. The terms aggregation is meant to return the top terms and does not allow pagination.
+
 Elasticsearch 5.0 : 
     Not available.
 
 Elasticsearch 6.0 : 
-     Bucket Aggregation -> Partition filter. (randomly divides terms into partitions. not appropriate for partition)
+     Myth - partition can be used for pagination : Bucket Aggregation -> Partition filter. (randomly divides terms into specified number of partitions. Unlike shards-for-docs the partitions-for-terms are not fixed at index time. Terms are partitioned into a number of partitions chosen at search-time.Though hashing gives partitions a random distribution so it is not appropriate for pagination)
 
 Elasticsearch 7.0 : 
-  - Bucket Aggregation -> Partition filter (randomly divides terms into partitions. not appropriate for partition)
-  - Bucket Aggregation -> Composite aggregation can be used to paginate all buckets from a multi-level aggregation efficiently. This aggregation provides a way to stream all buckets of a specific aggregation similarly to what scroll does for documents.
+  Bucket Aggregation -> Partition filter - Myth as above explained.
+  - Composite Aggregation -> Can be used to paginate all buckets from a multi-level aggregation efficiently. This aggregation provides a way to stream all buckets of a specific aggregation similarly to what scroll does for documents.
   - Pipeline Aggregation -> Bucket Sort Aggregation :  Zero or more sort fields may be specified together with the corresponding sort order. Each bucket may be sorted based on its _key, _count or its sub-aggregations. In addition, parameters from and size may be set in order to truncate the result buckets.
  
 
