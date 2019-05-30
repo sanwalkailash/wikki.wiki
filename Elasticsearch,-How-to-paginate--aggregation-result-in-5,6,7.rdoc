@@ -11,6 +11,32 @@ Elasticsearch 6.0 :
 Elasticsearch 7.0 : 
   Bucket Aggregation -> Partition filter - Myth as above explained.
   - Composite Aggregation -> Can be used to paginate all buckets from a multi-level aggregation efficiently. This aggregation provides a way to stream all buckets of a specific aggregation similarly to what scroll does for documents.
+sample :
+curl -XPOST '10.0.0.26:8200/store/info/_search?pretty' -H 'Content-Type:application/json' -d '{
+  "from": "0",
+  "size": "0",
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match_all": {}
+        }
+      ]
+    }
+  },
+  "aggregations": {
+    "store_composite_agg": {
+            "composite" : {
+                "sources" : [
+                    { "poi_id": { "terms" : { "field": "poi_id", "order": "asc"} } } //The terms value source is equivalent to a simple terms aggregation. here we can define multiple source for composite aggregation.
+                ],
+                "size":10, // number of records in response.
+                "after": { "poi_id": "0" } // value need to be the last known value. 
+            }
+        }
+  }
+}
+
   - Pipeline Aggregation -> Bucket Sort Aggregation :  Zero or more sort fields may be specified together with the corresponding sort order. Each bucket may be sorted based on its _key, _count or its sub-aggregations. In addition, parameters from and size may be set in order to truncate the result buckets.
  
 
