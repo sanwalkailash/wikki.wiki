@@ -2,10 +2,10 @@ Elasticsearch 5.0 :
     Not available.
 
 Elasticsearch 6.0 : 
-     Bucket Aggregation -> Partition filter.
+     Bucket Aggregation -> Partition filter. (randomly divides terms into partitions. not appropriate for partition)
 
 Elasticsearch 7.0 : 
-  - Bucket Aggregation -> Partition filter
+  - Bucket Aggregation -> Partition filter (randomly divides terms into partitions. not appropriate for partition)
   - Bucket Aggregation -> Composite aggregation can be used to paginate all buckets from a multi-level aggregation efficiently. This aggregation provides a way to stream all buckets of a specific aggregation similarly to what scroll does for documents.
   - Pipeline Aggregation -> Bucket Sort Aggregation :  Zero or more sort fields may be specified together with the corresponding sort order. Each bucket may be sorted based on its _key, _count or its sub-aggregations. In addition, parameters from and size may be set in order to truncate the result buckets.
  
