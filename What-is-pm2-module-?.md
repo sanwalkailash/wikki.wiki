@@ -90,8 +90,7 @@ pm2 restart ecosystem.config.js --env production --update-env
 # stop and delete a process from the list
 pm2 delete app
 
-Set environmentlink
-To set an environment variable via CLI:
+## Set environment : To set an environment variable via CLI:
 
 $ ENV_VAR=value pm2 start app.js
 
