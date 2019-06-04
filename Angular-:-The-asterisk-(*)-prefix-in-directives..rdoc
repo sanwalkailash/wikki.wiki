@@ -1,0 +1,14 @@
+Surely you noticed the asterisk (*) prefix to the directive name and wondered why it is necessary and what it does.
+
+Here is *ngIf displaying the hero's name if hero exists.
+
+<div *ngIf="hero" class="name">{{hero.name}}</div>
+
+The asterisk is "syntactic sugar" for something a bit more complicated. Internally, Angular translates the *ngIf attribute into a <ng-template> element, wrapped around the host element, like this.
+
+<ng-template [ngIf]="hero">
+  <div class="name">{{hero.name}}</div>
+</ng-template>
+
+During rendering -
+Angular consumes the <ng-template> content during its actual rendering and replaced the <ng-template> with a diagnostic comment in source you can see that in browser elements section by inspecting it.
