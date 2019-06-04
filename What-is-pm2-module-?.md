@@ -1,8 +1,20 @@
 PM2 is a production process manager for Node.js applications with a built-in load balancer. It allows you to keep applications alive forever, to reload them without downtime and to facilitate common system admin tasks.
+source:http://pm2.io/
+PM2 is a Production Process Manager for Node.js applications with a built-in Load Balancer.
 
-Starting an application in production mode is as easy as:
+                Start and Daemonize any application:
+                $ pm2 start app.js
 
-$ pm2 start app.js
+                Load Balance 4 instances of api.js:
+                $ pm2 start api.js -i 4
+
+                Monitor in production:
+                $ pm2 monitor
+
+                Make pm2 auto-boot at server restart:
+                $ pm2 startup
+
+                
 
 Your app is now daemonized, monitored and kept alive forever.
 
