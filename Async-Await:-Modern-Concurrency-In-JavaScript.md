@@ -33,20 +33,26 @@ Abstraction over callbacks. solves existing problems with callbacks.
 1. Easy chaining in sequential / parallel tasks.
 2. Error handling for each promise.
 3. readable code implementation.
+4. easy flow control.
+5. single catch for complete chain. so we can handle it at single place.
 
 fetchdata('/users/abc@gmail.com')
 .then((user)=>{
   return fetchdata('/users/${user.id}/friends')
 })
-.then((friends)=>{
+.then((friends)=>{ // sequential control. 
     let promises = friends.map((friend)=>{
       return fetchdata('/users/${friend.id}')
     })
-return promise.all(promises);
+return promise.all(promises); // promise.all waits for all promises to resolve. parallel implementation control
 })
 .then((friends)=>{
 console.info("all friends of abc@gmail.com are [",)
 })
+
+but in promise we wtill use callbacks are then arguments.
+
+
  
 
 
