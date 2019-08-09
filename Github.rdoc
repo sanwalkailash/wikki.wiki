@@ -1,0 +1,20 @@
+1. fetch new branch from remote.
+
+git branch -r | grep "new_branch"
+git fetch origin
+git checkout --track origin/new_branch
+git pull origin new_branch
+
+
+2. ignore local change and fetch branch data from remote.
+Sometimes you just want to ignore changes you made locally and have the same situation you have on your git remote server.
+
+It is a simple thing to do, but don’t forget you will delete all the changes you have made locally before running this command.
+
+
+Ignore local changes and overwrite them with remote:
+
+git fetch --all
+git reset --hard origin/master
+
+
