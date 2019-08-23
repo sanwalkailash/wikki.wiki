@@ -1,0 +1,3 @@
+A high P/E could mean that a stock's price is high relative to earnings and possibly overvalued. Conversely, a low P/E might indicate that the current stock price is low relative to earnings.  
+
+let's calculate the P/E ratio for Walmart Stores Inc. (WMT) as of November 14, 2017, when the company's stock price closed at $91.09. The company's profit for the fiscal year ending January 31, 2017, was US$13.64 billion, and its number of shares outstanding was 3.1 billion. Its EPS can be calculated as $13.64 billion / 3.1 billion = $4.40. Walmart's P/E ratio is, therefore, $91.09/$4.40 = 20.70x.
