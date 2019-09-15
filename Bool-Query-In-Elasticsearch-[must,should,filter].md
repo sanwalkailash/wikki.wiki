@@ -1,3 +1,4 @@
+Source : https://www.elastic.co/blog/lost-in-translation-boolean-operations-and-filters-in-the-bool-query
 Let's get to the heart of these boolean operations and how they'd look without the and, or, not queries. In the bool query, we have the following fields:
 
 must
