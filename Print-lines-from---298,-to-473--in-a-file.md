@@ -1,0 +1,1 @@
+sed -n 298,473p 3522_masked_maid.txt > 3522_masked_maid_sept7.txt
