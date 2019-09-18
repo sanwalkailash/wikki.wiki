@@ -1,3 +1,5 @@
+What you need is to set the output buffer content length to 0, so that jersey does not buffer anything. 
+
 public class ApplicationReddis extends io.dropwizard.Application<Configuration>{
 
     @Override
